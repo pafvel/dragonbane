@@ -670,7 +670,7 @@
   font-weight: normal;
   background-image: url("art/ui/parchment-column.webp");
   background-repeat: no-repeat;
-  background-size: calc(100% - 2em) auto;
+  background-size: calc((100% - 3em) * 477 / 454) auto;
   background-clip: border-box;
   background-position-x: center;
   background-position-y: 2em;
