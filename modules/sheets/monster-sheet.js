@@ -115,7 +115,7 @@ export default class DoDMonsterSheet extends DoDActorBaseSheet {
                 content: content,
                 buttons: [{
                     action: "ok",
-                    label: game.i18n.localize("Confirm"),
+                    label: game.i18n.localize("COMMON.Confirm"),
                     default: true,
                     callback: (_event, button, _dlg) => button.form.elements.selectMonsterAttack.value,
                 }],

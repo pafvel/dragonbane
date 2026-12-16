@@ -25,8 +25,8 @@ export class DoDActor extends Actor {
 
         const type = game.i18n.localize(this.constructor.metadata.label);
         const ok = await foundry.applications.api.DialogV2.confirm({
-          title: `${game.i18n.format("DOCUMENT.Delete", {type})}: ${this.name}`,
-          content: `<h4>${game.i18n.localize("AreYouSure")}</h4><p>${game.i18n.format("SIDEBAR.DeleteWarning", {type})}</p>${tokenMessage}`,
+          window: { title: `${game.i18n.format("DOCUMENT.Delete", {type})}: ${this.name}` },
+          content: `<p>${game.i18n.format("SIDEBAR.DeleteWarning", {type})}</p>${tokenMessage}`,
           options: options
         });
         if (ok) {
