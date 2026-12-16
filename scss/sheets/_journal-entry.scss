@@ -245,7 +245,8 @@
                     }
 
                     > h2 + :is(p, div),
-                    > h3 + :is(p, div) {
+                    > h3 + :is(p, div),
+                    > :is(p, div):first-child {
                         padding-top: 20px;
                     }
 

@@ -2091,7 +2091,8 @@
   color: var(--dod-color-journal-optional-text);
 }
 .system-dragonbane .sheet.journal-entry .journal-entry-content blockquote.optional > h2 + :is(p, div),
-.system-dragonbane .sheet.journal-entry .journal-entry-content blockquote.optional > h3 + :is(p, div) {
+.system-dragonbane .sheet.journal-entry .journal-entry-content blockquote.optional > h3 + :is(p, div),
+.system-dragonbane .sheet.journal-entry .journal-entry-content blockquote.optional > :is(p, div):first-child {
   padding-top: 20px;
 }
 .system-dragonbane .sheet.journal-entry .journal-entry-content blockquote.optional > :last-child {
