@@ -249,7 +249,8 @@
             "choiceTitle": "Critical effect",
             "doubleWeaponDamage": "Double weapon damage",
             "extraAttack": "Free attack against another enemy",
-            "ignoreArmor": "Armor has no effect against the attack"
+            "ignoreArmor": "Armor has no effect against the attack",
+            "counterAttack": "Counterattack: automatic hit that can't be dodged or parried (not if the attack was also a dragon)"
         },
         "profession": {
             "key-attribute": "Key Attribute",

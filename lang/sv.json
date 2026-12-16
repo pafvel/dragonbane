@@ -250,7 +250,8 @@
             "choiceTitle": "Kritisk effekt",
             "doubleWeaponDamage": "Dubbel vapenskada",
             "extraAttack": "Extra attack mot annan fiende (fri handling)",
-            "ignoreArmor": "Rustning och skydd har ingen effekt"
+            "ignoreArmor": "Rustning och skydd har ingen effekt",
+            "counterAttack": "Motattack: automatisk träff som inte kan duckas eller pareras (gäller inte om angriparen också slog ett drakslag)"
         },
         "profession": {
             "key-attribute": "Viktigaste Grundegenskap",

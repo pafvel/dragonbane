@@ -375,5 +375,10 @@ export default class DoDWeaponTest extends DoDSkillTest  {
                 this.postRollData.critChoice = "extraAttack";
             }
         }
+
+        // Parrying with a dragon gives a counterattack, no choice needed
+        if (this.postRollData.isDragon && this.postRollData.action === "parry") {
+            this.postRollData.criticalEffect = "counterAttack";
+        }
     }
 }
