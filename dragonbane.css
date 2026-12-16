@@ -1178,6 +1178,21 @@
   overflow: hidden auto;
   padding: 0 8px;
 }
+.system-dragonbane .sheet.character .limited-sheet {
+  overflow: hidden;
+}
+.system-dragonbane .sheet.character .limited-sheet .sheet-header {
+  flex: none;
+}
+.system-dragonbane .sheet.character .limited-sheet .limited-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 0 8px;
+}
+.system-dragonbane .sheet.character .limited-sheet .limited-content .text-box-editor {
+  height: auto;
+}
 .system-dragonbane .sheet.character .npc-header {
   min-width: 450px;
 }

@@ -391,6 +391,24 @@ async _onRender(context, options) {
         return parts;
     }
 
+    _canRender(options) {
+        // Close an open sheet if the user no longer has permission to view it
+        if (this.rendered && !this.isVisible) {
+            this.close();
+            return false;
+        }
+        return super._canRender(options);
+    }
+
+    _replaceHTML(result, content, options) {
+        // Remove parts that are no longer configured, e.g. when switching to or from limited permission
+        const partIds = Object.keys(this._configureRenderParts(options));
+        for (const element of content.querySelectorAll(":scope > [data-application-part]")) {
+            if (!partIds.includes(element.dataset.applicationPart)) element.remove();
+        }
+        super._replaceHTML(result, content, options);
+    }
+
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
 

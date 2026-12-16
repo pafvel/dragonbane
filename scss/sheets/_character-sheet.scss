@@ -34,6 +34,25 @@
             padding: 0 8px;
         }
 
+        .limited-sheet {
+            overflow: hidden;
+
+            .sheet-header {
+                flex: none; // Keep header in place
+            }
+
+            .limited-content {
+                flex: 1; // Fill remaining height below the header
+                min-height: 0;
+                overflow: hidden auto; // Enable scrollbar
+                padding: 0 8px;
+
+                .text-box-editor {
+                    height: auto; // Grow with content so .limited-content can scroll
+                }
+            }
+        }
+
         .npc-header {
             min-width: 450px;
         }
