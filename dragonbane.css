@@ -543,6 +543,12 @@
   width: auto;
 }
 
+.system-dragonbane .sheet.journal-entry .journal-entry-content .flexrow:has(.display-table) {
+  align-items: start;
+}
+.system-dragonbane .sheet.journal-entry .journal-entry-content .flexrow:has(.display-table) > :has(.display-table) {
+  min-width: min-content;
+}
 .system-dragonbane .sheet.journal-entry .journal-entry-content .display-table table td:first-child, .system-dragonbane .sheet.journal-entry .journal-entry-content .display-table table th:first-child {
   text-align: center;
   width: 0;

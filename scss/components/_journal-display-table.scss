@@ -5,6 +5,15 @@
   .sheet.journal-entry {
 
     .journal-entry-content {
+      // Columns with a fixed width (e.g. width:48%) would otherwise let tables overflow into the
+      // next column. With min-content they wrap below each other when the page is too narrow.
+      .flexrow:has(.display-table) {
+        align-items: start;
+
+        > :has(.display-table) {
+          min-width: min-content;
+        }
+      }
 
       .display-table {
 
