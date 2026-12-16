@@ -993,7 +993,7 @@
 .system-dragonbane .text-box-editor .editor-container {
   margin: 0;
 }
-.system-dragonbane .text-box-editor .editor-content, .system-dragonbane .text-box-editor > p {
+.system-dragonbane .text-box-editor .editor-content {
   padding: 0;
   border-left: 12px;
   border-right: 12px;
