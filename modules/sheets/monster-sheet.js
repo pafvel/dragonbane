@@ -37,6 +37,7 @@ export default class DoDMonsterSheet extends DoDActorBaseSheet {
         skills: { scrollable: [''], template: 'systems/dragonbane/templates/parts/npc-sheet-skills.hbs' },
         inventory: { scrollable: [''], template: 'systems/dragonbane/templates/parts/npc-sheet-inventory.hbs' },
         effects: { scrollable: [''], template: 'systems/dragonbane/templates/parts/character-sheet-effects.hbs' },
+        limited: { scrollable: [''], template: 'systems/dragonbane/templates/parts/npc-sheet-limited.hbs' },
     };
 
     async _prepareContext(options) {

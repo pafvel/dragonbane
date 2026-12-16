@@ -380,6 +380,17 @@ async _onRender(context, options) {
         }
     }
 
+    _configureRenderParts(options) {
+        const parts = super._configureRenderParts(options);
+
+        // Users with limited permission only see the limited part
+        if (this.actor.limited) {
+            return { limited: parts.limited };
+        }
+        delete parts.limited;
+        return parts;
+    }
+
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
 
@@ -391,6 +402,9 @@ async _onRender(context, options) {
 
         // Enriched text fields
         context.descriptionHTML = await this.enrich(context.system.description);
+
+        // Limited permission only shows the limited part
+        if (this.actor.limited) return context;
 
         // HP widget data
         context.maxHP = this.actor.system.hitPoints.max;

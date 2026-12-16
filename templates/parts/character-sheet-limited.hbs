@@ -1,0 +1,34 @@
+<div class="limited-sheet flexcol">
+    <div class="sheet-header npc-header dod-controls">
+        <div class="image-container">
+            <img class="profile-img" src="{{actor.img}}" title="{{actor.name}}"/>
+            <h1>
+                <input name="name" type="text" value="{{actor.name}}" placeholder="Name" disabled/>
+            </h1>
+        </div>
+        <div>
+            <table class="derived-stat">
+                <tr>
+                    <th>{{localize "DoD.ui.character-sheet.kin"}}</th>
+                    <td>
+                        <a class="sheet-table-data" data-action="editItem" data-item-id="{{kin.id}}">{{kin.name}}</a>
+                    </td>
+                </tr>
+                <tr>
+                    <th>{{localize "DoD.ui.character-sheet.profession"}}</th>
+                    <td>
+                        <a class="sheet-table-data" data-action="editItem" data-item-id="{{profession.id}}">{{profession.name}}</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="text-box-editor">
+        <div class="label-container">
+            <label>
+                {{localize "DoD.ui.character-sheet.appearance"}}
+            </label>
+        </div>
+        {{{appearanceHTML}}}
+    </div>
+</div>

@@ -53,6 +53,7 @@ export default class DoDCharacterSheet extends DoDActorBaseSheet {
         inventory: { scrollable: [''], template: 'systems/dragonbane/templates/parts/character-sheet-inventory.hbs' },
         background: { scrollable: [''], template: 'systems/dragonbane/templates/parts/character-sheet-background.hbs' },
         effects: { scrollable: [''], template: 'systems/dragonbane/templates/parts/character-sheet-effects.hbs' },
+        limited: { scrollable: [''], template: 'systems/dragonbane/templates/parts/character-sheet-limited.hbs' },
     }
 
     // event handlers
@@ -115,6 +116,13 @@ export default class DoDCharacterSheet extends DoDActorBaseSheet {
         const context = await super._prepareContext(options)
 
         context.appearanceHTML = await this.enrich(context.system.appearance);
+
+        if (this.actor.limited) {
+            context.kin = this.actor.system.kin;
+            context.profession = this.actor.system.profession;
+            return context;
+        }
+
         context.notesHTML = await this.enrich(context.system.notes);
         context.weaknessHTML = await this.enrich(context.system.weakness);
 
