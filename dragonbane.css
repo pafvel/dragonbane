@@ -361,6 +361,10 @@
   box-shadow: 0 0 5px var(--color-shadow-primary);
   transition: none;
 }
+.system-dragonbane .dod-controls select option {
+  background: var(--color-light-1);
+  color: var(--dod-color-journal-text);
+}
 
 .system-dragonbane .derived-stat-box {
   width: 100%;
@@ -989,6 +993,11 @@
   padding-bottom: 4px;
   margin-top: 16px;
   background-color: rgba(0, 0, 0, 0.1);
+}
+.system-dragonbane .text-box-editor .editor-menu button {
+  --button-text-color: var(--color-dark-2);
+  --color-control-hover: #f0f0e0;
+  --color-form-label-hover: var(--color-dark-1);
 }
 .system-dragonbane .text-box-editor .editor-container {
   margin: 0;

@@ -104,6 +104,14 @@
             padding-bottom: 4px;
             margin-top: 16px;
             background-color: rgba(0, 0, 0, 0.1);
+
+            // Parchment background in both themes, use light theme colors.
+            // Set on the buttons since core defines the variables there.
+            button {
+                --button-text-color: var(--color-dark-2);
+                --color-control-hover: #f0f0e0;
+                --color-form-label-hover: var(--color-dark-1);
+            }
         }
 
         .editor-container {

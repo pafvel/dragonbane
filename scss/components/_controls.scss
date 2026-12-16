@@ -47,6 +47,11 @@
                 transition: none;
             }
 
+            // Text is always dark, so use a light option list in both themes
+            option {
+                background: var(--color-light-1);
+                color: var(--dod-color-journal-text);
+            }
         }
 
     }
