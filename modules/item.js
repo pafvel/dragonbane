@@ -84,14 +84,14 @@ export class DoDItem extends Item {
         if (this.system.quantity === 1) {
             return this.name;
         }
-        return this.name + " (" + this.system.quantity + ")";
+        return this.name + " (" + (this.system.quantity ?? 0) + ")"; // empty quantity is null
     }
 
     get totalWeight() {
-        if (this.system.worn === undefined || this.system.weight === undefined || this.system.quantity === undefined) {
+        if (!this.isInventoryItem) {
             return 0;
         }
-        return this.system.worn ? 0 : Math.round(100 * this.system.weight * this.system.quantity) / 100;
+        return this.isWearable && this.system.worn ? 0 : Math.round(100 * this.system.weight * this.system.quantity) / 100;
     }
 
     get displayWeight() {
@@ -338,7 +338,13 @@ export class DoDItem extends Item {
         return this.type === "spell" || this.type === "recipe";
     }
 
+    // Based on data model fields rather than item types, so new types get the behavior automatically
     get isInventoryItem() {
-        return ["armor", "helmet", "item", "material", "weapon"].includes(this.type);
+        const schema = this.system.schema;
+        return !!(schema?.has("quantity") && schema.has("weight"));
+    }
+
+    get isWearable() {
+        return !!this.system.schema?.has("worn");
     }
 }

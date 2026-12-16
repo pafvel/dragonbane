@@ -1359,8 +1359,8 @@ export class DoDActor extends Actor {
                 // Stack exists if it is the same type, has the same name
                 // and has the same system data properties (except quantity)
                 if (i.type === item.type && i.name === item.name && i.uuid != item.uuid) {
-                    let itemTemplate = systemObject;
-                    item.system.constructor.cleanData(itemTemplate);
+                    // cleanData returns a cleaned copy, removing fields not in the schema (e.g. worn for materials)
+                    const itemTemplate = item.system.constructor.cleanData(systemObject);
                     delete itemTemplate.quantity;
                     return foundry.utils.equals(foundry.utils.filterObject(i.system.toObject(), itemTemplate), itemTemplate);
                 }

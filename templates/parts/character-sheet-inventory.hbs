@@ -13,7 +13,9 @@
         </td>
         {{#if canEquipItems}}
         <td class="checkbox-data">
+            {{#if item.isWearable}}
             <input class="inline-edit" data-field="system.worn" type="checkbox" {{checked item.system.worn}} />
+            {{/if}}
         </td>
         {{/if}}
         {{#if hasWeight}}

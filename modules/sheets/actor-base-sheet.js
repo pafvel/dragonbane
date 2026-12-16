@@ -132,18 +132,20 @@ export default class DoDActorBaseSheet extends HandlebarsApplicationMixin(ActorS
                 visible: li => {
                     if (li.dataset.itemId && this.actor.isOwner) {
                         const item = this.actor.items.get(li.dataset.itemId);
-                        return (["item", "weapon", "armor", "helmet"].includes(item.type));
+                        return !!item?.isInventoryItem;
                     }
                     return false;
                 },
                 onClick: (_event, li) => {
                     const original = this.actor.items.get(li.dataset.itemId);
-                    return original.clone({
-                            name: game.i18n.format("DOCUMENT.CopyOf", { name: original.name }),
-                            "system.worn": original.system.worn && this.actor.canEquip(original),
-                            "system.memento": false,
-                        },
-                        { save: true, addSource: true });
+                    const data = { name: game.i18n.format("DOCUMENT.CopyOf", { name: original.name }) };
+                    if (original.isWearable) {
+                        data["system.worn"] = original.system.worn && this.actor.canEquip(original);
+                    }
+                    if (original.system.schema.has("memento")) {
+                        data["system.memento"] = false;
+                    }
+                    return original.clone(data, { save: true, addSource: true });
                 }
             },
             {
@@ -456,11 +458,6 @@ async _onRender(context, options) {
         return context;
     }
 
-    // simple check, could check types instead
-    #isInventoryItem(item) {
-        return item?.system?.quantity !== undefined;
-    }
-
     // add support for droping roll tables
     async _onDropDocument(event, document) {
         let result = await super._onDropDocument(event, document);
@@ -522,7 +519,7 @@ async _onRender(context, options) {
 
     async _onDropInventoryItem(event, item) {
         if (!this.actor.isOwner) return null;
-        if (!this.#isInventoryItem(item)) return null;
+        if (!item?.isInventoryItem) return null;
 
         const dropTarget = event.target.closest(".item-list")?.dataset.droptarget;
         let itemData = item.toObject();
@@ -625,7 +622,7 @@ async _onRender(context, options) {
     async _onDropItem(event, item) {
         if (!this.actor.isOwner) return null;
 
-        if (this.#isInventoryItem(item)) {
+        if (item?.isInventoryItem) {
             return this._onDropInventoryItem(event, item);
         }
 
