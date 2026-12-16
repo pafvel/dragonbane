@@ -55,7 +55,7 @@
                 </tr>
                 {{#if equippedWeapons}}
                 {{#each equippedWeapons as |weapon weaponId|}}
-                    {{> itemRow item=weapon canEquipItems=../canEquipItems editable=../editable rollable=../owner}}
+                    {{> itemRow item=weapon canEquipItems=../canEquipItems editable=../editable rollable=true}}
                 {{/each}}
                 {{else}}
                     <tr class="sheet-table-data"/>

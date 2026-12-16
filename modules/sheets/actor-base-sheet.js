@@ -17,10 +17,10 @@ export default class DoDActorBaseSheet extends HandlebarsApplicationMixin(ActorS
 
     static DEFAULT_OPTIONS = {
         actions: {
-            editItem: this.prototype._onItemEdit,
+            editItem: { handler: this.prototype._onItemEdit, buttons: [0,2] },
             createItem: this.prototype._onItemCreate,
             deleteItem: this.prototype._onItemDelete,
-            editEffect: this.prototype._onEffectEdit,
+            editEffect: { handler: this.prototype._onEffectEdit, buttons: [0,2] },
             skillRoll: { handler: this.prototype._onSkillRoll, buttons: [0,2] },
             useAbility: { handler: this.prototype._onUseAbility, buttons: [0,2] },
             useEnchantment: { handler: this.prototype._onUseEnchantment, buttons: [0,2] },
@@ -977,7 +977,7 @@ async _onRender(context, options) {
         let itemId = target.closest(".sheet-table-data").dataset.itemId;
         let item = this.actor.items.get(itemId);
 
-        if (event.type === "click") { // left click - skill roll
+        if (event.type === "click" && this.isEditable) { // left click - skill roll
             let test = null;
             let options = {};
             if (event.shiftKey || event.ctrlKey) {
@@ -1023,7 +1023,7 @@ async _onRender(context, options) {
         const itemId = target.closest(".sheet-table-data").dataset.itemId;
         const item = this.actor.items.get(itemId);
 
-        if (event.type === "click") { // left click - use item
+        if (event.type === "click" && this.isEditable) { // left click - use item
             if (item.type === "ability") {
                 this.actor.useAbility(item);
             }
@@ -1035,24 +1035,27 @@ async _onRender(context, options) {
     async _onUseEnchantment(event, target) {
         event.preventDefault();
 
+        if (!this.actor.isObserver) return;
+
         const dataSet = target.closest(".sheet-table-data").dataset;
         const itemUuid = dataSet.itemUuid;
         const enchantmentIndex = dataSet.enchantmentIndex;
         const item = await fromUuid(itemUuid);
         const enchantment = item.system.enchantments.spells[enchantmentIndex];
 
-        // User may cancel if the weapon is broken
-        if (item.type === "weapon" && item.system.broken) {
-            const confirmAction = await foundry.applications.api.DialogV2.confirm({
-                window:  { title: game.i18n.localize("DoD.ui.dialog.brokenWeaponTitle") },
-                content: game.i18n.localize("DoD.ui.dialog.brokenWeaponContent"),
-                yes: { label: game.i18n.localize("DoD.ui.dialog.performAction") },
-                no:  { label: game.i18n.localize("DoD.ui.dialog.cancelAction") }
-            });            
-            if (!confirmAction) return;
-        }
+        if (event.type === "click" && this.isEditable) { // left click - use item
+            
+            // User may cancel if the weapon is broken
+            if (item.type === "weapon" && item.system.broken) {
+                const confirmAction = await foundry.applications.api.DialogV2.confirm({
+                    window:  { title: game.i18n.localize("DoD.ui.dialog.brokenWeaponTitle") },
+                    content: game.i18n.localize("DoD.ui.dialog.brokenWeaponContent"),
+                    yes: { label: game.i18n.localize("DoD.ui.dialog.performAction") },
+                    no:  { label: game.i18n.localize("DoD.ui.dialog.cancelAction") }
+                });            
+                if (!confirmAction) return;
+            }
 
-        if (event.type === "click") { // left click - use item
             const spell = await fromUuid(enchantment.uuid);
             if (spell) {
                 const options = {

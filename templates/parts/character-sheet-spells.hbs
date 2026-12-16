@@ -43,11 +43,7 @@
                 <tr class="sheet-table-data item draggable" data-item-id="{{spell.id}}">
                     <td></td>
                     <td class="text-data">
-                        {{#if ../owner}}
                         <a data-action="skillRoll">{{spell.name}}</a>
-                        {{else}}
-                        <a  data-action="editItem">{{spell.name}}</a>
-                        {{/if}}
                     </td>
                     <td>
                         {{#if ../editable}}
@@ -103,11 +99,7 @@
                         {{/if}}
                     </td>
                     <td class="text-data">
-                        {{#if ../owner}}
                         <a data-action="skillRoll">{{spell.name}}</a>
-                        {{else}}
-                        <a  data-action="editItem">{{spell.name}}</a>
-                        {{/if}}
                     </td>
                     <td class="number-data">
                         {{spell.system.rank}}
