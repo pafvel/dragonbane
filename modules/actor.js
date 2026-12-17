@@ -406,10 +406,14 @@ export class DoDActor extends Actor {
                     // schools of magic are secondary skills
                     this.system.magicSkills.push(skill);
                     this.system.secondarySkills.push(skill);
-                    this.system.trainedSkills.push(skill);
+                    if(skill.system.value > 0) {
+                        this.system.trainedSkills.push(skill);
+                    }
                 } else {
                     this.system.secondarySkills.push(skill);
-                    this.system.trainedSkills.push(skill);
+                    if(skill.system.value > 0) {
+                        this.system.trainedSkills.push(skill);
+                    }
                 }
             }
         }
@@ -512,7 +516,7 @@ export class DoDActor extends Actor {
             if (item.type === "skill") {
                 const skill = item;
                 const baseChance = this._getBaseChance(skill);
-                if ((skill.system.skillType === "core" || skill.system.skillType === "weapon") && skill.system.value < 1) {
+                if (skill.system.value < 1) {
                     skill.system.value = baseChance;
                 }
             }

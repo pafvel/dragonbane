@@ -518,7 +518,9 @@ export default class DoDCharacterSheet extends DoDActorBaseSheet {
             maxTrainedSkills += 4;
         }
 
-        const advancedSkillsCount = this.actor.system.trainedSkills.filter(skill => skill.system.value > 0).length;
+        // Secondary skills are listed in trainedSkills whenever their value is above zero.
+        // Only skills above base chance count towards the trained skills limit.
+        const advancedSkillsCount = this.actor.system.trainedSkills.filter(skill => skill.system.value > this.actor._getBaseChance(skill)).length;
 
         if (advancedSkillsCount < maxTrainedSkills && (skillValue === baseChance || skillValue === 0)) {
 
