@@ -512,7 +512,7 @@ export class DoDActor extends Actor {
             if (item.type === "skill") {
                 const skill = item;
                 const baseChance = this._getBaseChance(skill);
-                if (skill.system.value < 1) {
+                if (["core", "weapon", "magic"].includes(skill.system.skillType) && skill.system.value < 1) {
                     skill.system.value = baseChance;
                 }
             }
