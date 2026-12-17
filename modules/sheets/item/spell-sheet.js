@@ -1,4 +1,5 @@
 import DoDItemBaseSheet from "./item-base-sheet.js";
+import DoD_Utility from "../../utility.js";
 
 export default class DoDSpellSheet extends DoDItemBaseSheet {
 
@@ -52,17 +53,11 @@ export default class DoDSpellSheet extends DoDItemBaseSheet {
         let field = element.dataset.field;
         let item = this.item;
 
-        // replace input with localized string if it matches registered general school name
-        const settingSchool = game.settings.get("dragonbane", "generalMagicSchoolName");
-        if ( settingSchool === element.value) {
+        // replace input with localized string if it matches a general school name
+        if (DoD_Utility.isGeneralMagicSchool(element.value)) {
+            const school = element.value;
             element.value = "DoD.spell.general";
-            return item.update({ [field]: settingSchool});
-        }
-        // replace input with localized string if it matches localized general school name
-        const localizedSchool = game.i18n.localize("DoD.spell.general");
-        if (localizedSchool === element.value) {
-            element.value = "DoD.spell.general";
-            return item.update({ [field]: localizedSchool});
+            return item.update({ [field]: school});
         }
         return item.update({ [field]: element.value});
     }

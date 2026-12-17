@@ -179,6 +179,20 @@ export default class DoD_Utility {
         return actor;
     }
 
+    static isGeneralMagicSchool(schoolName) {
+        const generalSchoolSetting = game.settings.get("dragonbane", "generalMagicSchoolName");
+        if (schoolName === "DoD.spell.general"
+            || schoolName === generalSchoolSetting
+            || schoolName === game.i18n.localize("DoD.spell.general")) {
+            return true;
+        }
+        // Version 2.2 of the English core module (dragonbane-coreset) incorrectly registers "Allmän" as general school name,
+        // while its spells use "General". Accept "General" in that case so it works in all languages.
+        return schoolName === "General"
+            && generalSchoolSetting === "Allmän"
+            && game.settings.get("dragonbane", "coreModuleCompendium") === "dragonbane-coreset";
+    }
+
     static splitAndTrimString(str) {
         let result = str?.split(',');
         for (let i = 0; i < result.length; i++) {
