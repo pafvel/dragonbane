@@ -406,14 +406,10 @@ export class DoDActor extends Actor {
                     // schools of magic are secondary skills
                     this.system.magicSkills.push(skill);
                     this.system.secondarySkills.push(skill);
-                    if(skill.system.value > 0) {
-                        this.system.trainedSkills.push(skill);
-                    }
+                    this.system.trainedSkills.push(skill);
                 } else {
                     this.system.secondarySkills.push(skill);
-                    if(skill.system.value > 0) {
-                        this.system.trainedSkills.push(skill);
-                    }
+                    this.system.trainedSkills.push(skill);
                 }
             }
         }
