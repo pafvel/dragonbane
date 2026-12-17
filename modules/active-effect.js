@@ -35,6 +35,14 @@ export default class DoDActiveEffect extends ActiveEffect {
         }
     }
 
+    // Use the configured phase for known attributes, since the stored phase is only set on update
+    // and may be missing in effects created elsewhere (e.g. on items in compendiums).
+    shouldApplyChange(change, options) {
+        const a = DoD.activeEffectAttributes.find(({ key }) => key === change.key);
+        if (a) return a.phase === options?.phase;
+        return super.shouldApplyChange(change, options);
+    }
+
     get canDeleteFromCharacterSheet() {
         return this.isOwner && this.parent instanceof DoDActor;
     }
