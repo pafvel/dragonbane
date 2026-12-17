@@ -1,5 +1,36 @@
 # Change Log
 
+## Version 4.2
+- Character sheet
+  - Schools of magic now get a base chance when added to the character sheet.
+  - Users with Limited ownership now see a reduced character sheet. Characters show name, portrait, kin, profession and appearance. NPCs and monsters show name, portrait and description, just like before.
+  - Fix for limited sheets not scrolling properly, and for old parts remaining when changing permissions on an open sheet. An open sheet is now closed if the user loses permission to view it.
+  - Skills, abilities and enchantments can only be rolled or used from editable sheets. On other sheets, clicking opens the item sheet instead.
+  - Items and effects can now also be edited with right-click.
+  - Fix for ingredients not counting towards encumbrance, not stacking and missing the Duplicate option.
+  - The worn checkbox is hidden for items that cannot be worn (e.g. Ingredients).
+  - Fix for item controls overlapping the table background edge on wide sheets.
+  - Fix for inconsistent formatting of read-only text boxes.
+- Tokens
+  - When an actor is renamed, there is an option to also rename the prototype token and all tokens of the actor (by @bb46003).
+- Combat
+  - Rolling a dragon when parrying now gives a counterattack against the attacker, instead of a free attack against another enemy.
+  - Fixed localization of confirm button in monster attack dialog.
+- Magic
+  - Fix for general spells getting skill value 0 when using the English core module with other languages.
+- Effects
+  - Fix for effects affecting derived attributes (e.g. Novement), not being applied until the effect was edited.
+- Chat
+  - Using an ability now creates a chat message of type "abilityUse", so other modules can react to it (e.g. visual effects or sounds).
+- Journals
+  - Fix for display tables overlapping in narrow journal columns.
+  - Fix for optional boxes without title overlapping the title bar.
+- Dark mode
+  - Fix for visibility of editor menu and dropdowns.
+- Localization
+  - Updated PL language (by @GregorHak)
+
+
 ## Version 4.1.1
 - Character sheet
   - Fix for item disappearing from inventory if the weight field is empty. Any existing items with empty weight will now re-appear in the inventory. The weight field will still be empty so you can easily find the re-appearing items.
