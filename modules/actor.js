@@ -3,6 +3,7 @@ import DoDSkillTest from "./tests/skill-test.js";
 import DoDRoll from "./roll.js";
 import { DoD } from "./config.js";
 import DoDActorSettings from "./apps/actor-settings.js";
+import DoDAbilityUseMessageData from "./data/messages/ability-use-message.js";
 
 export class DoDActor extends Actor {
 
@@ -713,9 +714,8 @@ export class DoDActor extends Actor {
             powerSource = wpSources[Number(values.powerSource)] || this;
         }
 
-        let content;
+        let oldWP = null, newWP = null;
         if (wp > 0) {
-            let oldWP, newWP;
             if (powerSource.system?.willPoints) {
                 oldWP = powerSource.system.willPoints.value;
                 newWP = oldWP - wp;
@@ -744,29 +744,16 @@ export class DoDActor extends Actor {
                 DoD_Utility.WARNING("DoD.WARNING.notEnoughWPForAbility");
                 return;
             }
-
-            const sourceInfo = powerSource.name !== this.name ? `(${powerSource.name})` : "";
-            content = `
-                <div>
-                    <p class="ability-use" data-ability-id="${ability.id}">${game.i18n.format("DoD.ability.useWithWP", {actor: this.name, uuid: ability.uuid, wp: wp})}</p>
-                </div>
-                <div class="damage-details permission-observer" data-actor-id="${this.uuid}">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <div class="expandable" style="text-align: left; margin-left: 0.5em">
-                        <b>${game.i18n.localize("DoD.ui.character-sheet.wp")}:</b> ${oldWP} <i class="fa-solid fa-arrow-right"></i> ${newWP} ${sourceInfo}<br>
-                    </div>
-                </div>`;
-        } else {
-            content = `
-                <div>
-                    <p class="ability-use" data-ability-id="${ability.id}">${game.i18n.format("DoD.ability.useWithoutWP", {actor: this.name, uuid: ability.uuid})}</p>
-                </div>`;
         }
-        ChatMessage.create({
-            user: game.user.id,
-            speaker: ChatMessage.getSpeaker({ actor: this }),
-            content: content,
-        });
+
+        return DoDAbilityUseMessageData.fromContext({
+            actor: this,
+            ability,
+            powerSource,
+            wp,
+            oldWP,
+            newWP
+        }).toMessage();
     }
 
     findSkill(skillName) {

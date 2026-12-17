@@ -76,7 +76,8 @@
       "skillTest": {},
       "spellTest": {},
       "weaponTest": {},
-      "rollDamage": {}
+      "rollDamage": {},
+      "abilityUse": {}
     }
   },
   "languages": [
