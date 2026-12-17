@@ -409,7 +409,9 @@ export class DoDActor extends Actor {
                     this.system.trainedSkills.push(skill);
                 } else {
                     this.system.secondarySkills.push(skill);
-                    this.system.trainedSkills.push(skill);
+                    if(skill.system.value > 0) {
+                        this.system.trainedSkills.push(skill);
+                    }
                 }
             }
         }
