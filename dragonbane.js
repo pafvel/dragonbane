@@ -318,11 +318,11 @@ Hooks.once("ready", async function () {
     });
 
     // Register token turn marker once
-    if ( game.settings.get("dragonbane", "registeredTurnMarker") === false) {
+    if (game.user.isGM && game.settings.get("dragonbane", "registeredTurnMarker") === false) {
         const combatTrackerConfig = game.settings.get("core", "combatTrackerConfig");
         combatTrackerConfig.turnMarker.src = "systems/dragonbane/art/tokens/token-frame.webp";
-        game.settings.set("core", "combatTrackerConfig", combatTrackerConfig);
-        game.settings.set("dragonbane", "registeredTurnMarker", true);
+        await game.settings.set("core", "combatTrackerConfig", combatTrackerConfig);
+        await game.settings.set("dragonbane", "registeredTurnMarker", true);
     }
 });
 
@@ -469,21 +469,24 @@ Hooks.once('diceSoNiceReady', (dice3d) => {
 });
 
 // Set up Year Zero Engine Combat
-Hooks.on("yzeCombatReady", () => {
+Hooks.on("yzeCombatReady", async () => {
+    // Only GMs can change world settings
+    if (!game.user?.isGM) return;
+
     if (game.settings.get("dragonbane", "configuredYzeCombat")) {
         // Update to match new data model
         if (game.settings.get("yze-combat", "actorSpeedAttribute") === "system.ferocity") {
-            game.settings.set("yze-combat", "actorSpeedAttribute", "system.ferocity.value");
+            await game.settings.set("yze-combat", "actorSpeedAttribute", "system.ferocity.value");
         }
         return;
     }
     try {
-        game.settings.set("yze-combat", "resetEachRound", true);
-        game.settings.set("yze-combat", "slowAndFastActions", false);
-        game.settings.set("yze-combat", "initAutoDraw", true);
-        game.settings.set("yze-combat", "duplicateCombatantOnCombatStart", true);
-        game.settings.set("yze-combat", "actorSpeedAttribute", "system.ferocity.value");
-        game.settings.set("dragonbane", "configuredYzeCombat", true);
+        await game.settings.set("yze-combat", "resetEachRound", true);
+        await game.settings.set("yze-combat", "slowAndFastActions", false);
+        await game.settings.set("yze-combat", "initAutoDraw", true);
+        await game.settings.set("yze-combat", "duplicateCombatantOnCombatStart", true);
+        await game.settings.set("yze-combat", "actorSpeedAttribute", "system.ferocity.value");
+        await game.settings.set("dragonbane", "configuredYzeCombat", true);
     } catch (e) {
         console.error("Dragonbane: Could not configure YZE Combat. Try refreshing the page");
     }
