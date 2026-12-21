@@ -959,7 +959,7 @@ export class DoDActor extends Actor {
         const table = t || (this.system.attackTable ? await fromUuid(this.system.attackTable) : null);
         if (!table) return null;
 
-        let draw = null;
+        // Results are never marked as drawn, since that requires permission to update the table
         let results = null;
         let roll = null;
 
@@ -991,42 +991,27 @@ export class DoDActor extends Actor {
                 iter++;
             }
 
-            // Recursive roll if the result is a table
-            results = await DoD_Utility.expandTableResult(tableResult);
-
-            // Draw from table
-            draw = await table.draw({roll, displayChat: false, results});
-
+            results = [tableResult];
         } else {
-            draw = await table.draw({displayChat: false});
-        }
-        results = draw.results;
-        roll = draw.roll;
+            // Sub-tables are rolled below, after checking for repeated attacks
+            ({ roll, results } = await table.roll({recursive: false}));
 
-        if (results[0]) {
             // Monsters never draw the same attack twice in a row - if that happens pick next attack in the table
-            let newResult = null;
-            let found = false;
-            if (!tableResult && results[0].uuid === this.system.previousMonsterAttack) {
-                // Find next attack
-                for (let tableResult of table.results)
-                {
-                    // initialize newResult with first result, used when matching attack is the last one
-                    if (!newResult) {
-                        newResult = tableResult;
-                    }
-                    // matched attack last iteration, this is the next attack
-                    if (found) {
-                        newResult = tableResult;
-                        break;
-                    }
-                    found = results[0].uuid === tableResult.uuid;
-                }
-                // Recursive roll if the result is a table
-                draw = await table.draw({displayChat: false, results: await DoD_Utility.expandTableResult(newResult)});
-                results = draw.results;
+            const attacks = table.results.contents;
+            const previousIndex = attacks.findIndex(attack => attack.uuid === this.system.previousMonsterAttack);
+            if (previousIndex !== -1 && results[0]?.uuid === attacks[previousIndex].uuid) {
+                results = [attacks[(previousIndex + 1) % attacks.length]];
             }
-            await this.update({["system.previousMonsterAttack"]: results[0].uuid});
+        }
+
+        // Remember the attack itself, not the result of a sub-table
+        const attack = results[0];
+
+        // Recursive roll if the result is a table
+        results = (await Promise.all(results.map(result => DoD_Utility.expandTableResult(result)))).flat();
+
+        if (attack && results.length > 0) {
+            await this.update({["system.previousMonsterAttack"]: attack.uuid});
         }
         return {results, roll};
     }

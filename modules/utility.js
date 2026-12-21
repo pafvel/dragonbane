@@ -208,7 +208,15 @@ export default class DoD_Utility {
         const table = (tableId ? await fromUuid(tableId) : null) || await this.findTable(tableName);
         if (table) {
             if (event.type === "click") { // left click
-                table.draw();
+                if (table.isOwner) {
+                    await table.draw();
+                } else {
+                    // Only owners can mark results as drawn
+                    const { roll, results } = await table.roll();
+                    if (results.length > 0) {
+                        await table.toMessage(results, { roll });
+                    }
+                }
             } else { // right click
                 table.sheet.render(true);
             }
@@ -245,7 +253,7 @@ export default class DoD_Utility {
         if (tableResult && tableResult.type === CONST.TABLE_RESULT_TYPES.DOCUMENT) {
             if ( this.getTableResultType(tableResult) === "RollTable" ) {
                 const tableId = foundry.utils.parseUuid(tableResult.documentUuid).id;
-                const innerTable = game.tables.get(tableId);
+                const innerTable = game.tables.get(tableId) ?? await fromUuid(tableResult.documentUuid);
                 if (innerTable) {
                     const innerRoll = await innerTable.roll();
                     return innerRoll.results;
@@ -372,14 +380,11 @@ export default class DoD_Utility {
         const results = [];
         const rolls = [];
 
-        // Force replacement to avoid modifying the table
-        const replacement = table.replacement
-        table.replacement = true;
-
-        // Draw one at a time
+        // Draw one at a time, using roll() to avoid modifying the table
         let reRolls = 100; // re-roll duplicates up to this many times
         while (results.length < count) {
-            const draw = await table.draw({displayChat: false});
+            const draw = await table.roll();
+            if (draw.results.length === 0) return; // Foundry has already shown a warning
             // add results if they are unique or we have run out of re-rolls
             if (results.findIndex(r => r.id === draw.results[0].id) === -1 || reRolls === 0) {
                 rolls.push(draw.roll);
@@ -388,9 +393,6 @@ export default class DoD_Utility {
                 --reRolls;
             }
         }
-
-        // Restore replacement
-        table.replacement = replacement;
 
         // Construct a Roll object using the constructed pool
         const pool = foundry.dice.terms.PoolTerm.fromRolls(rolls);
