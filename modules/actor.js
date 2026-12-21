@@ -148,7 +148,7 @@ export class DoDActor extends Actor {
         }
 
         // Token size
-        if (data?.system?.size) {
+        if (game.user.id === user && data?.system?.size) {
             let size;
             let scale;
             switch (data.system.size) {
@@ -192,8 +192,9 @@ export class DoDActor extends Actor {
                 }
             }
         }
-        const  changeName = data?.name ?? false
-        if(changeName){
+
+        // Offer to rename tokens, only for the user who renamed the actor
+        if (game.user.id === user && data?.name) {
             const tokenName = data.name
            
                 const dialog =  await foundry.applications.api.DialogV2.confirm({
@@ -360,16 +361,16 @@ export class DoDActor extends Actor {
         for (let item of this.items.contents) {
             if (item.type === 'armor' && item.system.worn) {
                 if (armor) {
-                    // Already wearing armor
-                    item.update({ ["system.worn"]: false });
+                    // Already wearing armor (in memory only, runs on all clients)
+                    item.system.worn = false;
                 } else {
                     armor = item;
                 }
             }
             if (item.type === 'helmet' && item.system.worn) {
                 if (helmet) {
-                    // Already wearing helmet
-                    item.update({ ["system.worn"]: false });
+                    // Already wearing helmet (in memory only, runs on all clients)
+                    item.system.worn = false;
                 } else {
                     helmet = item;
                 }
@@ -1058,9 +1059,9 @@ export class DoDActor extends Actor {
                 let spell = item;
 
                 // replace general spells school name with localized string if it matches
+                // (in memory only, data preparation runs on all clients and must not update documents)
                 if (spell.system.school !== generalSchool && DoD_Utility.isGeneralMagicSchool(spell.system.school)) {
                     spell.system.school = generalSchool;
-                    spell.update({ ["system.school"]: generalSchool});
                 }
 
                 // set skill values for spell corresponding to school

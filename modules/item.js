@@ -1,6 +1,18 @@
 import DoD_Utility, { renderItemCard } from "./utility.js";
 
 export class DoDItem extends Item {
+
+    /** @override */
+    async _preCreate(data, options, user) {
+        const allowed = await super._preCreate(data, options, user);
+        if (allowed === false) return false;
+
+        // Store general spells on actors with a language independent school name
+        if (this.actor && this.isSpellType && DoD_Utility.isGeneralMagicSchool(this.system.school)) {
+            this.updateSource({ "system.school": "DoD.spell.general" });
+        }
+    }
+
     /**
      * Augment the basic Item data model with additional dynamic data.
      */

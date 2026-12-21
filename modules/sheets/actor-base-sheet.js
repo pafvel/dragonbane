@@ -923,11 +923,11 @@ async _onRender(context, options) {
                         }
                     } else if (item.type === "armor" && this.actor.system.equippedArmor) {
                         await this.actor.system.equippedArmor.update({
-                            ["system.worn"]: true,
+                            ["system.worn"]: false,
                         });
                     } else if (item.type === "helmet" && this.actor.system.equippedHelmet) {
                         await this.actor.system.equippedHelmet.update({
-                            ["system.worn"]: true,
+                            ["system.worn"]: false,
                         });
                     }
                     // If item is a weapon, armor or helmet and quantity > 1, split stack
