@@ -1104,12 +1104,12 @@ async _onRender(context, options) {
         event.preventDefault();
         const DoD = CONFIG.DoD;
 
-        if (!this.actor.isOwner) return;
+        if (!this.actor.isObserver) return;
 
         const itemId = target.closest(".sheet-table-data").dataset.itemId;
         const weapon = this.actor.items.get(itemId);
 
-        if (event.type === "click") { // left click - roll damage
+        if (event.type === "click" && this.isEditable) { // left click - roll damage
 
             const weaponDamage = weapon.system.damage;
             const skill = this.actor.findSkill(weapon.system.skill.name);
@@ -1180,9 +1180,16 @@ async _onRender(context, options) {
     async _onHealingTimeRoll(event, target) {
         event.preventDefault();
 
+        if (!this.actor.isObserver) return;
+
         const itemId = target.closest(".sheet-table-data").dataset.itemId;
         const injury = this.actor.items.get(itemId);
         const healingTime = injury.system.healingTime;
+
+        if (!this.isEditable) { // read-only sheet - open item
+            injury.sheet.render(true);
+            return;
+        }
 
         if (event.type === "click") { // left click
             if (isNaN(healingTime)) {
