@@ -96,6 +96,8 @@ export default class DoDItemBaseSheet extends HandlebarsApplicationMixin(ItemShe
     static async #deleteEffect(event, target) {
         event.preventDefault();
 
+        if (!this.isEditable) return;
+
         const effectId = target.dataset.effectId;
         const effect = this.item.effects.get(effectId);
         return effect.delete();

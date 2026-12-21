@@ -53,9 +53,11 @@
                     <input type="checkbox" data-action="toggleEnchantmentCastable" data-uuid="{{enchantment.uuid}}" data-index="{{@index}}" {{checked enchantment.castable}} />
                 </td>
                 <td class="icon-data">
+                    {{#if ../editable}}
                     <a data-action="deleteEnchantment" data-uuid="{{enchantment.uuid}}" data-index="{{@index}}">
                         <i class="fas fa-trash"></i>
                     </a>
+                    {{/if}}
                 </td>
                 <td></td>
             </tr>

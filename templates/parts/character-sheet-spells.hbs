@@ -70,10 +70,18 @@
                         {{localize "DoD.ui.character-sheet.skillValue"}}
                     </th>
                     <th class="text-header">
+                        {{#if editable}}
                         <a class="spell-sort-toggle" data-action="sortSpells" data-sort-key="name">{{localize "DoD.ui.character-sheet.spell"}} {{spellSortKeys.name.icon}}</a>
+                        {{else}}
+                        {{localize "DoD.ui.character-sheet.spell"}} {{spellSortKeys.name.icon}}
+                        {{/if}}
                     </th>
                     <th class="number-header">
+                        {{#if editable}}
                         <a class="spell-sort-toggle" data-action="sortSpells" data-sort-key="rank">{{localize "DoD.spell.rank"}} {{spellSortKeys.rank.icon}}</a>
+                        {{else}}
+                        {{localize "DoD.spell.rank"}} {{spellSortKeys.rank.icon}}
+                        {{/if}}
                     </th>
                     <th class="checkbox-header">
                         <label title="{{localize "DoD.spell.memorized"}}">
@@ -81,7 +89,11 @@
                         </label>
                     </th>
                     <th class="text-header">
+                        {{#if editable}}
                         <a class="spell-sort-toggle" data-action="sortSpells" data-sort-key="school">{{localize "DoD.ui.character-sheet.school"}} {{spellSortKeys.school.icon}}</a>
+                        {{else}}
+                        {{localize "DoD.ui.character-sheet.school"}} {{spellSortKeys.school.icon}}
+                        {{/if}}
                     </th>
                     <th></th>
                     {{#unless hasTricks}}

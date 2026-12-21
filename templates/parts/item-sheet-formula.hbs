@@ -27,9 +27,11 @@
                     <td>({{lookup ../materialCounts i}})</th>
                     {{/if}}                    
                     <td class="icon-data">
+                        {{#if ../editable}}
                         <a data-action="removeMaterial" data-material-index="{{i}}">
                             <i class="fas fa-trash"></i>
                         </a>
+                        {{/if}}
                     </td>
                     <td></td>
                 </tr>
@@ -74,9 +76,11 @@
                     <td>({{recipeItemCount}})</th>
                     {{/if}}                    
                     <td class="icon-data">
+                        {{#if editable}}
                         <a data-action="removeRecipeItem">
                             <i class="fas fa-trash"></i>
                         </a>
+                        {{/if}}
                     </td>
                     <td></td>
                 </tr>

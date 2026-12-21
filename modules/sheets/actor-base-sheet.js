@@ -661,6 +661,8 @@ async _onRender(context, options) {
     }
 
     async _onSortSpells(_event, target) {
+        if (!this.isEditable) return;
+
         const key = target.dataset.sortKey;
         if (!["rank", "school", "name"].includes(key)) return;
         const priority = this.actor.getFlag("dragonbane", "spellSortPriority") ?? [];

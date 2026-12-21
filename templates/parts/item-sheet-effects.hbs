@@ -26,9 +26,11 @@
                         <a data-action="editEffect" data-effect-id="{{effect.id}}">{{effect.name}}</a>
                     </td>
                     <td class="icon-data">
+                        {{#if ../editable}}
                         <a data-action="deleteEffect" data-effect-id="{{effect.id}}">
                             <i class="fas fa-trash"></i>
                         </a>
+                        {{/if}}
                     </td>
                     <td></td>
                 </tr>

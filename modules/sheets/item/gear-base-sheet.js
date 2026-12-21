@@ -92,6 +92,8 @@ export default class DoDGearBaseSheet extends DoDItemBaseSheet {
         event.stopPropagation();
         event.preventDefault();
 
+        if (!this.isEditable) return;
+
         const uuid = target.dataset.uuid;
         const index = parseInt(target.dataset.index);
 

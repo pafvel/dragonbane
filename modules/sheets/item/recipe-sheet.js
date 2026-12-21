@@ -101,6 +101,8 @@ export default class DoDRecipeSheet extends DoDItemBaseSheet {
         event.stopPropagation();
         event.preventDefault();
 
+        if (!this.isEditable) return;
+
         const index = parseInt(target.dataset.materialIndex);
         const materials = this.item.system.materials;
         materials.splice(index, 1);
@@ -118,6 +120,9 @@ export default class DoDRecipeSheet extends DoDItemBaseSheet {
     static async #removeRecipeItem(event, _target) {
         event.stopPropagation();
         event.preventDefault();
+
+        if (!this.isEditable) return;
+
         await this.item.update({ ["system.item"]: null });
     }
 
@@ -154,14 +159,18 @@ export default class DoDRecipeSheet extends DoDItemBaseSheet {
             this.#updateItemHook = async (item, change) => {
                 if ("name" in change || "img" in change) {
                     if (item.uuid === this.item.system.item?.uuid) {
-                        await this.item.update({ ["system.item"]: { name: item.name, img: item.img } });
+                        if (this.isEditable) {
+                            await this.item.update({ ["system.item"]: { name: item.name, img: item.img } });
+                        }
                         this.render(false);
                     } else {
                         const materials = this.item.system.materials || [];
                         const materialIndex = materials.findIndex(material => material.uuid === item.uuid);
                         if (materialIndex !== -1) {
-                            materials[materialIndex] = { ...materials[materialIndex], name: item.name, img: item.img };
-                            await this.item.update({ ["system.materials"]: materials });
+                            if (this.isEditable) {
+                                materials[materialIndex] = { ...materials[materialIndex], name: item.name, img: item.img };
+                                await this.item.update({ ["system.materials"]: materials });
+                            }
                             this.render(false);
                         }
                     }
