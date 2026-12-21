@@ -151,7 +151,7 @@ export default class DoD_Utility {
             }
         }
         let actor = doc?.actor ?? doc;
-        if (!actor) {
+        if (!actor || actor.isOrphaned) {
             if(!options.noWarnings) {
                 DoD_Utility.WARNING("DoD.WARNING.actorNotFound", {id: uuid});
             }

@@ -535,6 +535,11 @@ export class DoDActor extends Actor {
         return this.type === "monster";
     }
 
+    // Unlinked tokens keep a synthetic actor in memory when the base actor is deleted, but it can't be updated
+    get isOrphaned() {
+        return this.isToken && !this.token.baseActor;
+    }
+
     get isObserver() {
         return this.testUserPermission(game.user, "OBSERVER");
     }

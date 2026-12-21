@@ -84,7 +84,7 @@ function getTarget(element) {
     if (element) {
         // Get target from message data
         if (element.dataset.targetId) {
-            target = DoD_Utility.getActorFromUUIDSync(element.dataset.targetId);
+            target = DoD_Utility.getActorFromUUIDSync(element.dataset.targetId, {noWarnings: true});
         }
         // Get target from user target
         if (!target) {
@@ -94,7 +94,7 @@ function getTarget(element) {
             }
         }
     }
-    return target;
+    return target?.isOrphaned ? null : target;
 }
 
 function dealTargetDamage(li, multiplier = 1, ignoreArmor = false) {
@@ -212,7 +212,7 @@ export function addChatMessageContextMenuOptions(_html, options) {
 
         const targets = canvas.tokens.controlled;
         for (const target of targets) {
-            if (!target.actor) {
+            if (!target.actor || target.actor.isOrphaned) {
                 DoD_Utility.WARNING("TOKEN.WarningNoActor");
             }
             else if (!target.actor.isOwner) {
@@ -256,7 +256,7 @@ export function addChatMessageContextMenuOptions(_html, options) {
         healingData.damage = Number(element.innerText);
 
         for (const target of canvas.tokens.controlled) {
-            if (!target.actor) {
+            if (!target.actor || target.actor.isOrphaned) {
                 DoD_Utility.WARNING("TOKEN.WarningNoActor");
             }
             else if (!target.actor.isOwner) {
@@ -272,7 +272,7 @@ export function addChatMessageContextMenuOptions(_html, options) {
     {
         const element = li.querySelector(".damage-message");
         if (element?.dataset.actorId) {
-            const target = DoD_Utility.getActorFromUUIDSync(element.dataset.actorId);
+            const target = DoD_Utility.getActorFromUUIDSync(element.dataset.actorId, {noWarnings: true});
             return target?.isOwner && Number(element?.dataset.damage) !== 0;
         }
         return false;
@@ -416,6 +416,14 @@ async function onRollWeaponDamage(event) {
     const context = message.system.toContext();
     const actor = context.actor;
     const weapon = context.weapon;
+    if (!actor) {
+        DoD_Utility.WARNING("DoD.WARNING.actorNotFound", {id: message.system.actorUuid});
+        return;
+    }
+    if (!weapon) {
+        DoD_Utility.WARNING("DoD.WARNING.itemNotFound");
+        return;
+    }
     const target = context.targetActor;
     const damageType = context.damageType;
     const ignoreArmor = context.ignoreArmor || context.action === "weakpoint" && context.success || context.criticalEffect === "ignoreArmor";
@@ -713,8 +721,8 @@ export async function inflictDamageMessage(damageData) {
 
     // Check for monster vs prone target
     if (damageData.actor?.isMonster && damageData.target && !isHealing) {
-        const actorToken = canvas.scene.tokens.find(t => t.actor.uuid === damageData.actor.uuid);
-        const targetToken = canvas.scene.tokens.find(t => t.actor.uuid === damageData.target.uuid);
+        const actorToken = canvas.scene?.tokens?.find(t => t.actor?.uuid === damageData.actor.uuid);
+        const targetToken = canvas.scene?.tokens?.find(t => t.actor?.uuid === damageData.target.uuid);
         if (actorToken && !actorToken.hasStatusEffect("prone") && targetToken && targetToken.hasStatusEffect("prone")) {
 
             const addDamage = await foundry.applications.api.DialogV2.confirm({
@@ -776,7 +784,7 @@ export async function applyDamageMessage(damageData) {
     const damageTaken = oldHP - newHP;
 
     const actorName = actor.isToken ? actor.token.name : actor.name;
-    const token = canvas.scene.tokens.find(t => t.actor.uuid === actor.uuid);
+    const token = canvas.scene?.tokens?.find(t => t.actor?.uuid === actor.uuid);
 
     const permissionKey = DoD_Utility.getViewDamagePermission().toLowerCase();
 
@@ -909,7 +917,7 @@ export async function applyHealingMessage(damageData) {
     </div>`;
 
     if (oldHP === 0 && newHP > 0) {
-        const token = canvas.scene.tokens.find(t => t.actor.uuid === actor.uuid);
+        const token = canvas.scene?.tokens?.find(t => t.actor?.uuid === actor.uuid);
         if (token && token.hasStatusEffect("dead")) {
             const status = CONFIG.statusEffects.find(a => a.id === 'dead');
             token.actor.toggleStatusEffect(status.id);
@@ -933,45 +941,20 @@ export function hideChatPermissions(_app, html, _data) {
         }        
     }
 
-    for (const el of html.querySelectorAll(".permission-owner")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && !actor.isOwner) {
-            el.remove();
-        }
-    }
-
-    for (const el of html.querySelectorAll(".permission-not-owner")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && actor.isOwner) {
-            el.remove();
-        }
-    }
-
-    for (const el of html.querySelectorAll(".permission-observer")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && !actor.isObserver) {
-            el.remove();
-        }
-    }
-
-    for (const el of html.querySelectorAll(".permission-not-observer")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && actor.isObserver) {
-            el.remove();
-        }
-    }
-
-    for (const el of html.querySelectorAll(".permission-limited")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && !actor.isLimited) {
-            el.remove();
-        }
-    }
-
-    for (const el of html.querySelectorAll(".permission-not-limited")) {
-        const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
-        if (actor && actor.isLimited) {
-            el.remove();
+    // If the actor no longer exists, only GMs are considered to have permission
+    const permissions = { owner: "isOwner", observer: "isObserver", limited: "isLimited" };
+    for (const [level, property] of Object.entries(permissions)) {
+        for (const el of html.querySelectorAll(`.permission-${level}, .permission-not-${level}`)) {
+            const actor = DoD_Utility.getActorFromUUIDSync(el.dataset.actorId, {noWarnings: true});
+            const hasPermission = actor ? !!actor[property] : game.user.isGM;
+            if (hasPermission !== el.classList.contains(`permission-${level}`)) {
+                el.remove();
+            } else if (!actor) {
+                // Actions require an actor
+                for (const button of el.querySelectorAll("button.chat-button")) {
+                    button.remove();
+                }
+            }
         }
     }
 
