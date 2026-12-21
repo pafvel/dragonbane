@@ -11,17 +11,22 @@
   - The worn checkbox is hidden for items that cannot be worn (e.g. Ingredients).
   - Fix for item controls overlapping the table background edge on wide sheets.
   - Fix for inconsistent formatting of read-only text boxes.
+  - Fix for armor and helmets not always being swapped when equipping another one.
+  - Fix for enchantments on the monster sheet not being usable.
 - Tokens
   - When an actor is renamed, there is an option to also rename the prototype token and all tokens of the actor (by @bb46003).
 - Combat
   - Rolling a dragon when parrying now gives a counterattack against the attacker, instead of a free attack against another enemy.
   - Fixed localization of confirm button in monster attack dialog.
+  - Fix for monsters sometimes making the same attack twice in a row, if the attack uses a sub-table.
+  - Fix for damage and healing failing if there is a token without an actor on the scene.
 - Magic
   - Fix for general spells getting skill value 0 when using the English core module with other languages.
 - Effects
-  - Fix for effects affecting derived attributes (e.g. Novement), not being applied until the effect was edited.
+  - Fix for effects affecting derived attributes (e.g. Movement), not being applied until the effect was edited.
 - Chat
   - Using an ability now creates a chat message of type "abilityUse", so other modules can react to it (e.g. visual effects or sounds).
+  - Damage details and buttons are now hidden from players if the actor no longer exists.
 - Journals
   - Fix for display tables overlapping in narrow journal columns.
   - Fix for optional boxes without title overlapping the title bar.
@@ -29,6 +34,8 @@
   - Fix for visibility of editor menu and dropdowns.
 - Localization
   - Updated PL language (by @GregorHak)
+- Permissions
+  - Fixed several permission errors for players, e.g. when another user changes an actor, when viewing sheets they cannot edit, and when rolling on tables without replacement.
 
 
 ## Version 4.1.1
