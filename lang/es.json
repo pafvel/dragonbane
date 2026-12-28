@@ -11,7 +11,9 @@
     "TypeInjury": "Herida",
     "TypeItem": "Objeto",
     "TypeKin": "Raza",
+    "TypeMaterial": "Ingrediente",
     "TypeProfession": "Profesión",
+    "TypeRecipe": "Receta",
     "TypeSkill": "Habilidad",
     "TypeSpell": "Hechizo",
     "TypeWeapon": "Arma"
@@ -29,13 +31,31 @@
       "injury": "Herida",
       "item": "Objeto",
       "kin": "Raza",
+      "material": "Ingrediente",
       "profession": "Profesión",
+      "recipe": "Receta",
       "skill": "Habilidad",
       "spell": "Hechizo",
       "weapon": "Arma"
     }
   },
   "DoD": {
+        "DoDCharacterSheet": "Hoja de Personaje de Dragonbane",
+        "DoDNpcSheet": "Hoja de PNJ de Dragonbane",
+        "DoDMonsterSheet": "Hoja de Monstruo de Dragonbane",
+        "DoDAbilitySheet": "Hoja de Capacidad de Dragonbane",
+        "DoDArmorSheet": "Hoja de Armadura de Dragonbane",
+        "DoDHelmetSheet": "Hoja de Casco de Dragonbane",
+        "DoDInjurySheet": "Hoja de Herida de Dragonbane",
+        "DoDItemSheet": "Hoja de Objeto de Dragonbane",
+        "DoDKinSheet": "Hoja de Raza de Dragonbane",
+        "DoDMaterialSheet": "Hoja de Ingrediente de Dragonbane",
+        "DoDProfessionSheet": "Hoja de Profesión de Dragonbane",
+        "DoDRecipeSheet": "Hoja de Receta de Dragonbane",
+        "DoDSkillSheet": "Hoja de Habilidad de Dragonbane",
+        "DoDSpellSheet": "Hoja de Hechizo de Dragonbane",
+        "DoDWeaponSheet": "Hoja de Arma de Dragonbane",
+
     "ability": {
       "requirement": "Requisito",
       "type": "Tipo",
@@ -61,7 +81,7 @@
     },
     "armor": {
       "new": "Nueva Armadura",
-      "banes": "Perdiciones",
+      "banes": "Desventajas",
       "rating": "Nivel de Armadura",
       "bonuses": "Armadura Adic."
     },
@@ -91,13 +111,15 @@
       "agl": "AGI",
       "int": "INT",
       "wil": "VOL",
-      "cha": "CAR"
+      "cha": "CAR",
+      "none": "-"
     },
     "castingTimeTypes": {
       "action": "Acción",
       "reaction": "Reacción",
       "stretch": "Tramo corto",
-      "shift": "Tramo largo"
+      "shift": "Tramo largo",
+      "special": "Especial"
     },
     "conditions": {
       "str": "Agotado",
@@ -141,8 +163,22 @@
     "effect": {
       "applyWhenEquipped": "Aplicar solamente cuando esté equipado",
       "applyWhenEquippedTooltip": "Si se marca, este efecto solamente se activará si el objeto está equipado",
-      "new": "Nuevo Efecto"
+      "new": "Nuevo Efecto",
+      "custom": "Personalizado",
+      "attribute": "Attributo",
+      "key": "Clave"
     },
+        "enchantments": {
+            "charge": "Carga",
+            "chargeTooltip": "Cualquiera en contacto con el objeto puede utilizar sus PV en lugar de los suyos propios",
+            "enchantment": "Encantamiento",
+            "powerLevel": "Nivel de Poder",
+            "powerLevelTooltip": "El nivel de poder del hechizo lanzado.",
+            "castable": "Lanzamiento",
+            "castableTooltip": "Si se marca, el hechizo puede lanzarse directamente desde la hoja del personaje.",
+            "free": "Libre",
+            "freeTooltip": "Si se marca, el conjuro puede lanzarse sin gastar PV."
+        },
     "item": {
       "new": "Nuevo Objeto"
     },
@@ -183,6 +219,7 @@
       "rating": "Nivel de Armadura"
     },
     "injury": {
+      "new": "Nueva Herida",
       "healingTime": "Días para curación",
       "healingTimeTooltip": "El número de días que tarda en sanar la herida",
       "healingTimeExpired": "<b>{injury}</b> se ha curado.",
@@ -200,14 +237,16 @@
       "monsterAttacks": "Ataques de Monstruo"
     },
     "magicCritChoices": {
-      "choiceLabel": "Efecto crítico",
+      "choiceLabel": "Elige efecto crítico",
+      "choiceTitle": "Efecto crítico",
       "doubleDamage": "Daño doble",
       "doubleRange": "Alcance doble",
       "noCost": "El hechizo no cuesta ningún PV",
       "extraSpell": "Puedes lanzar automáticamente otro hechizo, pero con una Desventaja en la tirada"
     },
     "critChoices": {
-      "choiceLabel": "Efecto crítico",
+      "choiceLabel": "Elige efecto crítico",
+      "choiceTitle": "Efecto crítico",
       "doubleWeaponDamage": "Doble daño del arma",
       "extraAttack": "Un ataque gratuito contra otro enemigo",
       "ignoreArmor": "La armadura no protege contra el ataque"
@@ -215,6 +254,20 @@
     "profession": {
       "key-attribute": "Atributo Clave",
       "skills": "Habilidades"
+        },
+        "recipe": {
+            "isPoison": "Veneno",
+            "potency": "Potencia",
+            "potencyPerPowerlevel": "Potencia por Nivel de Poder",
+            "materials": "Ingredientes",
+            "item": "Sustancia",
+            "noMaterials": "Arrastra y suelta para añadir ingredientes",
+            "noItem": "Arrastra y suelta para añadir un objeto",
+            "craftItem": "Fabricar Objeto",
+            "craftItemEnabledTooltip": "El material se consume y si el hechizo se lanza con éxito fabrica un objeto",
+            "craftItemDisabledTooltip": "Desactivado. Faltan materiales o un enlace al objeto fabricado",
+            "consumedMaterials": "Materiales consumidos",
+            "craftedItem": "Objeto fabricado"
     },
     "roll": {
       "dragon": " éxito con un Dragón!",
@@ -300,7 +353,8 @@
       "stretch": "Tramo Corto",
       "shift": "Tramo Largo",
       "concentration": "Concentración",
-      "permanent": "Permanente"
+      "permanent": "Permanente",
+      "special": "Especial"
     },
     "spellRangeTypes": {
       "personal": "Personal",
@@ -361,6 +415,12 @@
       "enchanted2Tooltip": "Mismo efecto que un arma Hechizada a Nivel de Poder 2",
       "enchanted3": "Hechizada (3)",
       "enchanted3Tooltip": "Mismo efecto que un arma Hechizada a Nivel de Poder 3",
+      "penetrating1": "Perforante (1)",
+      "penetrating1Tooltip": "Ignora 1 punto de armadura",
+      "penetrating2": "Perforante (2)",
+      "penetrating2Tooltip": "Ignora 2 puntos de armadura",
+      "penetrating3": "Perforante (3)",
+      "penetrating3Tooltip": "Ignora 3 puntos de armadura",
       "long": "Larga",
       "longTooltip": "Esta arma tiene un alcance mayor de lo normal",
       "mounted": "Mountura",
@@ -403,6 +463,7 @@
         "create-effect": "Crear Efecto",
         "create-helmet": "Crear Casco",
         "create-item": "Crear Objeto",
+        "create-injury": "Crear Herida",
         "create-weapon": "Crer Arma",
         "currency": "Moneda",
         "damageBonusAGL": "Bono Daño AGI",
@@ -433,6 +494,8 @@
         "kinAbilitiesTooltip": "Las Capacidades Innatas son determinadas por la RAZA del personaje",
         "main": "Principal",
         "max-encumbrance": "Límite de Carga",
+        "max-prepared-spells": "Hechizos Máximos Preparados",
+        "num-prepared-spells": "Hechizos Preparados",
         "memento": "Recuerdo",
         "memorized": "P",
         "monsterAttackFlavor": "<b>{actor}</b> realiza un Ataque de Monstruo de <b>{table}</b>.",
@@ -447,9 +510,12 @@
         "restRound": "Descanso de Ronda: <b>{actor}</b> descansa durante una ronda y recupera <b>{wp}</b> PV.",
         "restRoundTooltip": "DESCANSO DE RONDA\rUn descanso rápido que solo dura una ronda.\rDurante un descanso de ronda recuperas D6 PV.\rSolo puedes hacer un descanso de ronda por cada tramo largo.",
         "restStretch": "Descanso Corto: <b>{actor}</b> descansa durante un tramo corto, recupera <b>{hp}</b> PG, <b>{wp}</b> PV y elimina <b>un estado a su elección</b>.<br><b>Recuerda: </b>Puedes utilizar tu Recuerdo para eliminar un estado adicional.",
+        "restStretchConditions": "<b>{actor}</b> hace un Descanso Corto y recupera <b>{hp}</b> PG, <b>{wp}</b> PV y <b>{cond}</b> condiciones.",
+        "restStretchInterrupted": "El Descanso Corto de <b>{actor}</b> ha sido interrumpido.",
         "restStretchTooltip": "DESCANSO CORTO\rDescansa durante un tramo corto (15 minutos) para recuperar D6 PG, D6 PV y eliminar un estado a tu elección.\rSi alguien te atiende y tiene éxito con CURACIÓN recuperas 1d6 PG adicionales, aunque quien te ayude no puede descansar.\rPuedes utilizar tu Recuerdo para eliminar un estado adicional.\rSolo puedes hacer un Descanso Corto por cada tramo largo.",
         "restShift": "Descanso Largo: <b>{actor}</b> descansa durante un tramo largo, recupera <b>{hp}</b> PG, <b>{wp}</b> PV y elimina todos sus estados.",
         "restShiftTooltip": "DESCANSO LARGO\rDescansa un tramo largo al completo (6 horas) para recuperar todos los PG, PV, y eliminar todos los estados.",
+        "restShiftInterrupted": "El Descanso Largo de <b>{actor}</b> ha sido interrumpido.",
         "restReset": "Pasa un tramo largo de tiempo (6 horas) para <b>{actor}</b>.",
         "restResetTooltip": "Pasa un tramo largo de tiempo\rRestaura el uso del descanso de Ronda y del descanso Corto",
         "rollDeathRoll": "Hacer Tirada de Muerte",
@@ -509,8 +575,11 @@
         "castMagicTrick": "<b>{actor}</b> lanza @UUID[{uuid}].",
         "damageDetailDamage": "Daño",
         "damageDetailArmor": "Armadura",
+        "penetrating": "Perforante",
         "damageDetailMultiplier": "Multiplicador",
-        "damageDetailTotal": "Daño total"
+        "damageDetailTotal": "Daño total",
+        "updateTarget": "Actualiza Objetivo",
+        "criticalHit": "Golpe Crítico"
       },
       "dialog": {
         "banes": "Desventajas",
@@ -529,6 +598,8 @@
         "attributeRollTitle": "Tirada de Atributo",
         "attributeRollLabel": "Hacer tirada",
         "powerLevel": "Nivel de Poder",
+        "powerSource": "Fuente de Poder",
+        "powerSourceTooltip": "Los Puntos de Poder se gastarán de esta fuente.",
         "labelCancel": "Cancelar",
         "labelOk": "Ok",
         "chooseAction": "Elegir Acción",
@@ -538,6 +609,8 @@
         "weaponFeatures": "Tipo de Arma",
         "castMagicTrickTitle": "Lanza un Truco Mágico",
         "castMagicTrickContent": "¿Gastar <b>1</b> PV para lanzar <b>{spell}</b>?",
+        "castSpellTitle": "Lanzar Hechizo",
+        "castSpellLabel": "Lanzar",
         "deleteItemTitle": "Eliminar {item}",
         "deleteItemContent": "¿Quieres eliminar <b>{item}</b>?",
         "trainSkillTitle": "¿Entrenar la habilidad?",
@@ -548,19 +621,37 @@
         "monsterAttack": "Atacar",
         "monsterAttackRandom": "Aleatorio",
         "monsterAttackTitle": "Escoger el ataque del Monstruo",
+        "monsterAttackPerformRandom": "Haz un ataque de Monstruo al azar.",
         "healInjuriesTitle": "Tratar Heridas",
         "healInjuriesMessage": "¿Reducir en un día el tiempo necesario para la curación de todas las heridas todavía no sanadas?",
         "deleteKinAbility": "Eliminar una Capacidad de Raza también eliminará la capacidad de la raza del personaje.",
         "deleteProfessionAbility": "Eliminar una Habilidad Profesional también eliminará la habilidad de la Profesión del personaje.",
         "addMeleeDamageVsProneMessage": "Los ataques Cuepro a Cuerpo contra un objetivo derribado causan 1d6 puntos de daño adicionales.<p>¿Quieres causar 1d6 de daño adicional en el ataque de monstruo contra <b>{target}</b>?",
-        "addMeleeDamageVsProneTitle": "Añadir Daño"
+        "addMeleeDamageVsProneTitle": "Añadir Daño",
+        "restShiftTitle": "Descanso Largo",
+        "restStretchTitle": "Descanso Corto",
+        "restStretchHp": "Puntos de Golpe",
+        "restStretchHpHint": "Cantidad de Puntos de Golpe que se curarán",
+        "restStretchWp": "Puntos de Voluntad",
+        "restStretchWpHint": "Cantidad de Puntos de Voluntad que se recuperarán",
+        "restStretchConditions": "Condiciones",
+        "restStretchConditionsHint": "Cantidad de condiciones que se sanarán",
+        "restNote": "Finaliza el descanso para recuperarte. Interrumpe para gastar el descanso sin recuperar nada.",
+        "restOk": "Finalizar",
+        "restInterrupt": "Interrupir"
       }
     },
     "item-sheet": {
+      "postToChat": "Publicar en el Chat",
       "details": "Detalles",
       "description": "Descripción",
       "gmDescription": "Notas del DJ",
-      "effects": "Efectos"
+      "effects": "Efectos",
+      "enchantments": "Encantamientos",
+      "enchantmentsTooltip": "Encantamientos lanzables",
+      "formula": "Fórmula",
+      "noEffects": "Sin efectos",
+      "noEnchantments": "Arrastra y suelta los hechizos aquí"
     },
     "INFO": {
       "monsterAttackUpdated": "Tabla de ataque de monstruo actualizada para {actor}.",
@@ -591,8 +682,11 @@
       "useWorldSkillsOnCreateActorHint": "Si se selecciona, se buscarán habilidades en el mundo en lugar de en el módulo principal cuando se creen nuevos Actores.",
       "viewDamagePermission": "Permiso para ver el daño",
       "viewDamagePermissionHint": "Escoge el nivel mínimo necesario de permiso para que un usuario pueda ver la cantidad de daño que sufre un actor.",
+      "defaultDialogBehaviorNote": "Estas cajas controlan el click izquierdo por defecto. Si la marcas, se abre el diálogo; mantén pulsado Mayúsculas o Control para saltarlo. Si no está marcada, la configuración por defecto es la inversa",
       "monsterAttackDialogIsDefault": "Escoger ataque de los Monstruos",
       "monsterAttackDialogIsDefaultHint": "Si se marca, se mostrará por defecto una opción de \"Escoger el ataque del Monstruo\" cuando hagas click izquierdo en el botón de Ataque en las hojas de los Monstruos. Puedes saltarte la opción pulsando MAYÚSCULAS or CTRL junto al click izquierdo. Si no se marca la opción, funcionará justo al contrario.",
+      "restDialogIsDefault": "Diálogos de Descanso",
+      "restDialogIsDefaultHint": "Muestra los diálogos de \"Descanso Corto\" y \"Descanso Largo\" cuando haces click izquierdo sobre los botones de la Hoja de Personaje.",
       "allowDealDamageOnSelected": "Causa daño al token seleccionado",
       "allowDealDamageOnSelectedHint": "Si se selecciona, el GM puede causar daño (y sanar) al token seleccionado si no se ha apuntado a ningún token.",
       "automaticSkillAdvancementMark": "Automatizar las marcas de mejora de habilidad",
@@ -639,7 +733,11 @@
       "noRangedMishapTable": "Falta la tabla de pifias para proyectiles.",
       "noMagicMishapTable": "Falta la tabla de pifias para magia.",
       "maxWeaponsEquipped": "Máximo de 3 armas a mano (incluyendo escudos).",
-      "noSkillsInCompendium": "El módulo base registrado no contiene ninguna habilidad básica. El módulo base puede estar rañado y requerir una reinstalación. Intentando encontrar habilidades en el mundo en su lugar."
+      "noSkillsInCompendium": "El módulo base registrado no contiene ninguna habilidad básica. El módulo base puede estar rañado y requerir una reinstalación. Intentando encontrar habilidades en el mundo en su lugar.",
+      "missingMaterialsForCrafting": "Faltan materiales para fabricar el objeto.",
+      "itemNotFound": "No se pudo encontrar el objeto.",
+      "actorMissingSkill": "El actor seleccionado no tiene esta habilidad"
     }
   }
 }
+
