@@ -60,7 +60,7 @@
       "requirement": "Wymaganie",
       "type": "Rodzaj",
       "wp": "Siła Woli",
-      "secondaryAttribute": "Bonus do cechy",
+      "secondaryAttribute": "Premia (+2) dla współczynnika",
       "useWithWP": "<b>{actor}</b> wydaje <b>{wp}</b> SW żeby aktywować @UUID[{uuid}].",
       "useWithoutWP": "<b>{actor}</b> aktywuje @UUID[{uuid}]. Zobacz zdolność aby sprawdzić koszt SW."
     },
@@ -83,7 +83,7 @@
       "new": "Nowa Zbroja",
       "banes": "Zgrzyty",
       "rating": "Pancerz",
-      "bonuses": "Bonus Armor"
+      "bonuses": "Premia przeciw"
     },
     "attackTypes": {
       "ranged": "Atak dystansowy",
@@ -163,12 +163,12 @@
     "effect": {
       "applyWhenEquipped": "Zastosuj tylko gdy wyekwipowane",
       "applyWhenEquippedTooltip": "Jeżeli zaznaczono, ten efekt będzie aktywny tylko gdy przedmiot jest wyekwipowany (noszony)",
-            "new": "Nowy efekt",
-            "custom": "Niestandardowa",
-            "attribute": "Atrybut",
-            "key": "Ścieżka"
-        },
-	  "enchantments": {
+      "new": "Nowy efekt",
+      "custom": "Niestandardowa",
+      "attribute": "Atrybut",
+      "key": "Ścieżka"
+    },
+    "enchantments": {
       "charge": "Naładowanie (suma SW)",
       "chargeTooltip": "Posiadacz przedmiotu, kimkolwiek by nie był, może użyć zgromadzonych w nim SW jak własnych",
       "enchantment": "Zaklinanie",
@@ -219,9 +219,9 @@
       "rating": "Pancerz"
     },
     "injury": {
-	  "new": "Nowy uraz",
+      "new": "Nowy uraz",
       "healingTime": "Czas leczenia",
-	  "healingTimeTooltip": "Liczba dni potrzebnych do wyleczenia urazu",
+      "healingTimeTooltip": "Liczba dni potrzebnych do wyleczenia urazu",
       "healingTimeExpired": "<b>{injury}</b> został wyleczony.",
       "healingTimeRollFlavor": "Czas leczenia <b>{injury}</b> to <b>{days}</b> dni.",
       "rollHealingTime": "Kliknij lewym przyciskiem aby rzucić na czas leczenia",
@@ -249,7 +249,8 @@
       "choiceTitle": "Efekt krytyczny",
       "doubleWeaponDamage": "Podwójnie obrażenia broni",
       "extraAttack": "Możesz natychmiast wykonać drugi atak przeciw innemu wrogowi. Jest on akcją darmową",
-      "ignoreArmor": "Zbroja nie chroni celu przed obrażeniami"
+      "ignoreArmor": "Pancerz nie chroni celu przed obrażeniami",
+      "counterAttack": "Kontratak: automatycznie trafiasz przeciwnika, a ten nie może ani unikać, ani parować (nie działa, jeśli wróg wyturlał smoka)"
     },
     "profession": {
       "key-attribute": "Kluczowa cecha",
@@ -278,7 +279,7 @@
       "skillRoll": "Rzut na Umiejętność <b>{skill}</b> = <b>{result}</b>",
       "skillRollUUID": "Rzut na Umiejętność @UUID[{uuid}] = <b>{result}</b>",
       "spellRoll": "<b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie = <b>{result}</b>",
-      "spellRollTarget": "<b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie, cel czaru to <b>{target}</b> = <b>{result}</b>",
+      "spellRollTarget": "<b>{actor}</b> rzuca czar <b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie, cel czaru to <b>{target}</b> = <b>{result}</b>",
       "weaponRoll": "<b>{action}</b> przy użyciu <b>{skill}</b> = <b>{result}</b>",
       "weaponRollTarget": "<b>{action}</b> przy użyciu <b>{skill}</b> wycelowany w <b>{target}</b> = <b>{result}</b>",
       "damage": "<b>{actor}</b> zadaje <b>{damage}</b> punktów <b>{damageType}</b>.",
@@ -603,7 +604,7 @@
         "labelCancel": "Anuluj",
         "labelOk": "Ok",
         "chooseAction": "Wybierz akcje",
-        "useAbility": "Aktywne zdolności",
+        "useAbility": "Użyj zdolności",
         "useAbilityWithWP": "Zużyć <b>{wp}</b> SW na aktywowanie <b>{ability}</b>?",
         "useAbilityWithoutWP": "Aktywować <b>{ability}</b>?",
         "weaponFeatures": "Właściwości broni",
@@ -638,11 +639,15 @@
         "restStretchConditionsHint": "Liczba Dolegliwości do pozbycia się",
         "restNote": "Zakończ aby odpocząć, lub wybierz 'Odpoczynek Zakłócony' gdy relaks został zakłócony (walka, ciężka praca, dramatyczne zdarzenie), a efekt odpoczynku przepadł.",
         "restOk": "Zakończ",
-        "restInterrupt": "Odpoczynek Zakłócony"
-      }
-    },
-    "item-sheet": {
-	  "postToChat": "Wyślij na chat",
+        "restInterrupt": "Odpoczynek Zakłócony",
+                "changeTokenName":{
+                    "title": "Zmiana nazwy tokenów",
+                    "content": "{name} — Czy chcesz również automatycznie zmienić nazwę prototypu tokena tego aktora oraz wszystkich jego tokenów rozmieszonych na scenach?"
+                }
+            }
+        },
+        "item-sheet": {
+      "postToChat": "Wyślij na chat",
       "details": "Szczegóły",
       "description": "Opis",
       "gmDescription": "Notes MG",
@@ -707,8 +712,8 @@
       "rangedMishapTableHint": "Wpisz ID tabeli, która zastąpi tabele Tarapatów Walki dystansowej.",
       "treasureTable": "Tabela: Skarby",
       "treasureTableHint": "Wpisz ID tabeli, która zastąpi tabele Skarbów."
-    
-	},
+
+    },
     "WARNING": {
       "kinAbility": "Nie znaleziono zdolności rodu: {ability}",
       "kin": "Nie znaleziono rodu: {kin}",
@@ -733,7 +738,7 @@
       "noRangedMishapTable": "Brakuje tabeli nieszczęść dla broni dystansowej.",
       "noMagicMishapTable": "Brakuje tabeli magicznych tarapatów.",
       "maxWeaponsEquipped": "Maksymalnie 3 wyposażone bronie.",
-      "noSkillsInCompendium": "The registered core module did not contain any base skills. The core module may be damaged and should be re-installed. Trying to find skills in the world instead.",
+      "noSkillsInCompendium": "Wykryty moduł podstawowy nie zawiera umiejętności głównych. Moduł podstawowy może być uszkodzony i wymaga ponownej instalacji. W związku z tym podjęto próbę odnalezienia umiejętności w świecie gry.",
       "missingMaterialsForCrafting": "Brakuje składników aby wytworzyć przedmiot.",
       "itemNotFound": "Nie można znaleźć przedmiotu.",
       "actorMissingSkill": "Wybrana postać (aktor) nie ma odpowiedniej umiejętności."
