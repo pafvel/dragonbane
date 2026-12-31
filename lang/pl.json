@@ -60,7 +60,7 @@
       "requirement": "Wymaganie",
       "type": "Rodzaj",
       "wp": "Siła Woli",
-      "secondaryAttribute": "Bonus do cechy",
+      "secondaryAttribute": "Premia (+2) dla współczynnika",
       "useWithWP": "<b>{actor}</b> wydaje <b>{wp}</b> SW żeby aktywować @UUID[{uuid}].",
       "useWithoutWP": "<b>{actor}</b> aktywuje @UUID[{uuid}]. Zobacz zdolność aby sprawdzić koszt SW."
     },
@@ -83,7 +83,7 @@
       "new": "Nowa Zbroja",
       "banes": "Zgrzyty",
       "rating": "Pancerz",
-      "bonuses": "Bonus Armor"
+      "bonuses": "Premia przeciw"
     },
     "attackTypes": {
       "ranged": "Atak dystansowy",
@@ -279,7 +279,7 @@
       "skillRoll": "Rzut na Umiejętność <b>{skill}</b> = <b>{result}</b>",
       "skillRollUUID": "Rzut na Umiejętność @UUID[{uuid}] = <b>{result}</b>",
       "spellRoll": "<b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie = <b>{result}</b>",
-      "spellRollTarget": "<b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie, cel czaru to <b>{target}</b> = <b>{result}</b>",
+      "spellRollTarget": "<b>{actor}</b> rzuca czar <b>{spell}</b> z Potęgą na <b>{powerLevel}</b> poziomie, cel czaru to <b>{target}</b> = <b>{result}</b>",
       "weaponRoll": "<b>{action}</b> przy użyciu <b>{skill}</b> = <b>{result}</b>",
       "weaponRollTarget": "<b>{action}</b> przy użyciu <b>{skill}</b> wycelowany w <b>{target}</b> = <b>{result}</b>",
       "damage": "<b>{actor}</b> zadaje <b>{damage}</b> punktów <b>{damageType}</b>.",
@@ -604,7 +604,7 @@
         "labelCancel": "Anuluj",
         "labelOk": "Ok",
         "chooseAction": "Wybierz akcje",
-        "useAbility": "Aktywne zdolności",
+        "useAbility": "Użyj zdolności",
         "useAbilityWithWP": "Zużyć <b>{wp}</b> SW na aktywowanie <b>{ability}</b>?",
         "useAbilityWithoutWP": "Aktywować <b>{ability}</b>?",
         "weaponFeatures": "Właściwości broni",
