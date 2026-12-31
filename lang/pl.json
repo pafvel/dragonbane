@@ -642,7 +642,7 @@
         "restInterrupt": "Odpoczynek Zakłócony",
                 "changeTokenName":{
                     "title": "Zmiana nazwy tokenów",
-                    "content": "Czy chcesz zmienić nazwę dla wszystkich umieszonych na scenach tokenów oraz ich prototypów na to samą dla {name}?"
+                    "content": "Czy chcesz zmienić nazwę tego aktora również dla prototypu tokena oraz wszystkich jego tokenów na scenach na {name}?"
                 }
             }
         },
